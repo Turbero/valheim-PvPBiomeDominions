@@ -10,6 +10,7 @@ namespace PvPBiomeDominions.Helpers
         private static Sprite spriteIconVanillaImage;
         private static Sprite spriteBlueIconImage;
         private static Sprite spriteGroupIconImage;
+        private static Sprite spriteAdminImage;
         
         private static readonly string minimapLargeCheckMarkPath = "large/PublicPanel/PublicPosition/Background/Checkmark";
 
@@ -37,6 +38,14 @@ namespace PvPBiomeDominions.Helpers
                 InitGroupIconSprite();
 
             return spriteGroupIconImage;
+        }
+        
+        public static Sprite getSpriteAdminImage(bool recalculate = false)
+        {
+            if (spriteAdminImage == null || recalculate)
+                InitAdminSprite();
+                
+            return spriteAdminImage;
         }
 
         public static void UpdateMapSelectorIcon()
@@ -97,6 +106,17 @@ namespace PvPBiomeDominions.Helpers
                 Logger.LogInfo("Vanilla(PvP) sprite stored.");
             } else
                 Logger.LogWarning("Vanilla sprite not found.");
+        }
+
+        private static void InitAdminSprite()
+        {
+            var sprite = GameManager.getSprite(ConfigurationFile.mapPlayersAdminSpriteName.Value);
+            if (sprite != null)
+            {
+                spriteAdminImage = sprite;
+                Logger.LogInfo("Admin sprite stored.");
+            } else
+                Logger.LogWarning("Admin sprite not found.");
         }
         
         private static Texture2D loadTexture(string name)

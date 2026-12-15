@@ -438,6 +438,20 @@ namespace PvPBiomeDominions.PositionManagement.UI
             rt.anchoredPosition = new Vector2(0, -10);
             rt.sizeDelta = ROW_SIZE_DELTA;
             
+            //Admin Icon
+            var adminIconGO = new GameObject("Admin_Icon", typeof(RectTransform), typeof(Image));
+            adminIconGO.transform.SetParent(entry.transform, false);
+            adminIconGO.SetActive(ConfigurationFile.mapPlayersAdminSpriteEnabled.Value == ConfigurationFile.Toggle.On && GameManager.IsAdmin(info.m_name));
+            RectTransform adminImagePlayerIconRt = adminIconGO.GetComponent<RectTransform>();
+            adminImagePlayerIconRt.sizeDelta = new Vector2(32, 32);
+            adminImagePlayerIconRt.anchoredPosition = new Vector2(-233 + offsetStandardRowElements, 0);
+            Image adminIcon = adminIconGO.GetComponent<Image>();
+            adminIcon.sprite = ImageManager.getSpriteAdminImage();
+            UITooltip adminIconGOTooltip = adminIconGO.AddComponent<UITooltip>();
+            adminIconGOTooltip.m_tooltipPrefab = GameObject.Instantiate(
+                InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
+            adminIconGOTooltip.m_text = "ADMIN";
+            
             //Player Icon
             var iconGO = new GameObject("Player_Icon", typeof(RectTransform), typeof(Image));
             iconGO.transform.SetParent(entry.transform, false);
@@ -525,12 +539,47 @@ namespace PvPBiomeDominions.PositionManagement.UI
             guildGO.transform.SetParent(entry.transform, false);
             RectTransform guildRt = guildGO.GetComponent<RectTransform>();
             guildRt.sizeDelta = new Vector2(32, 32);
-            guildRt.anchoredPosition = new Vector2(Groups.API.IsLoaded() ? 195 : 135, 0);
+            guildRt.anchoredPosition = new Vector2(EpicMMOSystem_API.IsLoaded() ? 195 : 135, 0);
             Image imageGuild = guildGO.GetComponent<Image>();
             //Guild icon tooltip
             UITooltip guildTooltip = guildGO.AddComponent<UITooltip>();
             guildTooltip.m_tooltipPrefab = GameObject.Instantiate(
                 InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
+            
+            // Party invite/leave button
+            Transform copyButton = InventoryGui.instance.m_skillsDialog.transform.Find("SkillsFrame/Closebutton");
+            var btnParty = Object.Instantiate(copyButton.gameObject, entry.transform);
+            btnParty.name = "PartyButton";
+            btnParty.GetComponent<RectTransform>().sizeDelta = new Vector2(30, 30);
+            btnParty.GetComponent<RectTransform>().anchoredPosition = new Vector2(EpicMMOSystem_API.IsLoaded() ? 230 : 170, 0);
+            var btnPartyText = btnParty.GetComponentInChildren<TextMeshProUGUI>();
+            btnPartyText.font = GameManager.getFontAsset("Valheim-AveriaSerifLibre");
+            btnPartyText.fontStyle = FontStyles.Normal;
+            btnPartyText.alignment = TextAlignmentOptions.Center;
+            btnPartyText.text = isInCurrentGroup ? "-" : "+";
+            var btnPartyButton = btnParty.GetComponent<Button>();
+            btnPartyButton.onClick = new Button.ButtonClickedEvent();
+            btnPartyButton.onClick.AddListener(() =>
+            {
+                // Invite or leave
+                if (isInCurrentGroup)
+                {
+                    // Execute Leave party
+                    Logger.Log("Disbanding party...");
+                    Console.instance.TryRunCommand("/leave");
+                }
+                else
+                {
+                    // Execute Invite party
+                    Logger.Log($"Inviting {info.m_name} to party...");
+                    Console.instance.TryRunCommand("/invite "+info.m_name);
+                }
+            });
+            //Party invite/leave button tooltip
+            UITooltip partyButtonTooltip = btnParty.AddComponent<UITooltip>();
+            partyButtonTooltip.m_tooltipPrefab = GameObject.Instantiate(
+                InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
+            partyButtonTooltip.m_text = "INVITE TO PARTY";
 
             playerEntriesObjects.Add(entry);
 
@@ -557,6 +606,10 @@ namespace PvPBiomeDominions.PositionManagement.UI
                     guildTooltip.m_text = guild.Name;
                 }
                 guildGO.SetActive(Guilds.API.IsLoaded() && guild != null && imageGuild.sprite != null);
+                
+                // 4) Invite button to myself
+                btnParty.SetActive(isInCurrentGroup);
+                
                 return;
             }
 
@@ -597,6 +650,9 @@ namespace PvPBiomeDominions.PositionManagement.UI
                         guildTooltip.m_text = cachedPlayerEntry.guildName;
                     }
                     guildGO.SetActive(Guilds.API.IsLoaded() && cachedPlayerEntry.guildIconId != -1 && imageGuild.sprite != null);
+                    
+                    // 4) Invite button
+                    btnParty.SetActive(!isInCurrentGroup);
                     
                     //Rebind UI elements in cache
                     cachedPlayerEntry.rebind(killsValue, killedByValue, playerIcon, imageGuild);
