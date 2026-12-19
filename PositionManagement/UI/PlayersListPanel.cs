@@ -450,7 +450,7 @@ namespace PvPBiomeDominions.PositionManagement.UI
             UITooltip adminIconGOTooltip = adminIconGO.AddComponent<UITooltip>();
             adminIconGOTooltip.m_tooltipPrefab = GameObject.Instantiate(
                 InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
-            adminIconGOTooltip.m_text = "ADMIN";
+            adminIconGOTooltip.m_text = "ADMIN"; //TODO Translate from config
             
             //Player Icon
             var iconGO = new GameObject("Player_Icon", typeof(RectTransform), typeof(Image));
@@ -579,7 +579,7 @@ namespace PvPBiomeDominions.PositionManagement.UI
             UITooltip partyButtonTooltip = btnParty.AddComponent<UITooltip>();
             partyButtonTooltip.m_tooltipPrefab = GameObject.Instantiate(
                 InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
-            partyButtonTooltip.m_text = "INVITE TO PARTY";
+            partyButtonTooltip.m_text = "INVITE TO PARTY"; //TODO Translate from config
 
             playerEntriesObjects.Add(entry);
 
@@ -607,7 +607,7 @@ namespace PvPBiomeDominions.PositionManagement.UI
                 }
                 guildGO.SetActive(Guilds.API.IsLoaded() && guild != null && imageGuild.sprite != null);
                 
-                // 4) Invite button to myself
+                // 4) Invite button
                 btnParty.SetActive(isInCurrentGroup);
                 
                 return;
