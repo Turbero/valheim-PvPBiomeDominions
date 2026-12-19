@@ -176,7 +176,7 @@ namespace PvPBiomeDominions
 
                 debug = config("1 - General", "DebugMode", false, new ConfigDescription("Enabling/Disabling the debugging in the console (default = false)"), false);
                 mapPlayersAdminSpriteEnabled = config("1 - General", "Map Players Admin Sprite Enabled", Toggle.On, new ConfigDescription("If on, an image will be used on the left side of the admin player in the map players list (default = On)"));
-                mapPlayersAdminSpriteName = config("1 - General", "Map Players Admin Sprite Name", "hammer", new ConfigDescription("Sprite name to use in the map players list when an admin is connected in the server (default = hammer)"));
+                mapPlayersAdminSpriteName = config("1 - General", "Map Players Admin Sprite Name", "CrownofValheim", new ConfigDescription("Sprite name to use in the map players list when an admin is connected in the server (default = CrownofValheim)"));
                 mapPlayersListPosition = config("1 - General", "Map Players List Position", new Vector2(-533, 100), new ConfigDescription("Left corner position for the map players list (default: x=-568, y=100)"), false);
                 mapPlayersListSize = config("1 - General", "Map Players List Size", new Vector2(500, 620), new ConfigDescription("Width/Height for the map players list size (default: x=420, y=620)"), false);
                 mapPlayersListTransparency = config("1 - General", "Map Players List Transparency", 0.5f, new ConfigDescription("Background transparency of the map players list (default: 0.5)", new AcceptableValueRange<float>(0, 1)), false);
