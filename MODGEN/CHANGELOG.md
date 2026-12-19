@@ -5,6 +5,7 @@
 Little tweak to map players list:
   * Added admin icon to admin players on the left side of the player row. The icon and the visibility can be changed in the config file (enabled by default)
   * TODO: Added button in each player row to invite them to your party or disband if you are already in one.
+  * TODO: Translate "admin" y "invite to party"
 
 ## 1.8.5
 
