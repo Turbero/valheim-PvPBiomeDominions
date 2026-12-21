@@ -223,6 +223,7 @@ namespace PvPBiomeDominions
                 forbiddenAttackInCustomBiomes = config("4 - Mods integration", "Custom Biomes - Forbidden Attack Rules", "", new ConfigDescription("Semicolon-separated list of forbidden weapons to use in attacks in custom biome rules. Use colon to separate the biome name and the comma-separated list of equip names. Example: Wonderland:StaffRedTroll,StaffSkeleton;Quietland:StaffRedTroll,StaffSkeleton"));
 
                 serverAdminText = config("5 - Translations", "Server Admin Text", "SERVER ADMIN", new ConfigDescription("Tooltip text for server admin icon in the map players list."));
+                playersListPanelButtonText = config("5 - Translations", "Players List Panel Button Text", "Show/Hide list", new ConfigDescription("Button name used to show/hide the players panel list in the minimap."));
                 playersListSizeArrangeButtonText = config("5 - Translations", "Players List Size Arrange Button Text", "Arrange list size", new ConfigDescription("Button name used to arrange the players panel list size in the minimap."));
                 playersMapListTitle = config("5 - Translations", "Players Map List Title", "Players", new ConfigDescription("Title of the map players list with connected count."));
                 wardCreationNotAllowed = config("5 - Translations", "Ward Creation Not Allowed", "Ward Creation is not allowed in this biome", new ConfigDescription("Title of the map players list with connected count."));
