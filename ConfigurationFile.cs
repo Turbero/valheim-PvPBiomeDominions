@@ -96,6 +96,7 @@ namespace PvPBiomeDominions
         public static ConfigEntry<string> forbiddenAttackInCustomBiomes;
         
         //Translations
+        public static ConfigEntry<string> serverAdminText;
         public static ConfigEntry<string> playersListPanelButtonText;
         public static ConfigEntry<string> playersListSizeArrangeButtonText;
         public static ConfigEntry<string> playersMapListTitle;
@@ -104,6 +105,9 @@ namespace PvPBiomeDominions
         public static ConfigEntry<string> pvpSpawnProtectionDescription;
         public static ConfigEntry<string> greenSkullPlayersMapList;
         public static ConfigEntry<string> redSkullPlayersMapList;
+        public static ConfigEntry<string> inviteToJoinPartyText;
+        public static ConfigEntry<string> disbandPartyText;
+        
         
         //Wards creation
         public static ConfigEntry<Toggle> wardCreationInMeadows;
@@ -218,7 +222,7 @@ namespace PvPBiomeDominions
                 forbiddenEquipmentInCustomBiomes = config("4 - Mods integration", "Custom Biomes - Forbidden Equipment Rules", "", new ConfigDescription("Semicolon-separated list of forbidden equip to use in custom biome rules. Use colon to separate the biome name and the comma-separated list of equip names. Example: Wonderland:StaffRedTroll,StaffSkeleton;Quietland:StaffRedTroll,StaffSkeleton"));
                 forbiddenAttackInCustomBiomes = config("4 - Mods integration", "Custom Biomes - Forbidden Attack Rules", "", new ConfigDescription("Semicolon-separated list of forbidden weapons to use in attacks in custom biome rules. Use colon to separate the biome name and the comma-separated list of equip names. Example: Wonderland:StaffRedTroll,StaffSkeleton;Quietland:StaffRedTroll,StaffSkeleton"));
 
-                playersListPanelButtonText = config("5 - Translations", "Players List Panel Button Text", "Show/Hide list", new ConfigDescription("Button name used to show/hide the players panel list in the minimap."));
+                serverAdminText = config("5 - Translations", "Server Admin Text", "SERVER ADMIN", new ConfigDescription("Tooltip text for server admin icon in the map players list."));
                 playersListSizeArrangeButtonText = config("5 - Translations", "Players List Size Arrange Button Text", "Arrange list size", new ConfigDescription("Button name used to arrange the players panel list size in the minimap."));
                 playersMapListTitle = config("5 - Translations", "Players Map List Title", "Players", new ConfigDescription("Title of the map players list with connected count."));
                 wardCreationNotAllowed = config("5 - Translations", "Ward Creation Not Allowed", "Ward Creation is not allowed in this biome", new ConfigDescription("Title of the map players list with connected count."));
@@ -229,6 +233,8 @@ namespace PvPBiomeDominions
                 tombstoneLootAlertMessage = config("5 - Translations", "Tombstone Looting Alert Message", "<color=red>{0} is looting your tombstone!</color>", new ConfigDescription("Shows alert on tombstone owner screen when being looted by a different player"));
                 tombstoneDestroyAlertMessage = config("5 - Translations", "Tombstone Destroy Alert Message", "<color=red>{0} sacked and destroyed your tombstone!</color>", new ConfigDescription("Shows alert on tombstone owner screen when destroyed by a different player"));
                 forbidLootOtherTombstonesMessage = config("5 - Translations", "Forbid Loot Other Tombstones Message", "Looting other tombstones is <color=red>FORBIDDEN</color> in this biome!", new ConfigDescription("Message to show when tombstones cannot be looted in the current biome."));
+                inviteToJoinPartyText = config("5 - Translations", "Invite to Join Party Text", "Invite to Join Party", new ConfigDescription("Button name used to invite a player directly from the map players list."));
+                disbandPartyText = config("5 - Translations", "Disband Party Text", "Disband Party", new ConfigDescription("Button name used to disband party from the map players list."));
 
                 wardCreationInMeadows = config("6 - Ward Creation", "Ward Creation 1 - Meadows Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Meadows."));
                 wardCreationInBlackForest = config("6 - Ward Creation", "Ward Creation 2 - Black Forest Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Black Forest."));

@@ -450,7 +450,7 @@ namespace PvPBiomeDominions.PositionManagement.UI
             UITooltip adminIconGOTooltip = adminIconGO.AddComponent<UITooltip>();
             adminIconGOTooltip.m_tooltipPrefab = GameObject.Instantiate(
                 InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
-            adminIconGOTooltip.m_text = "ADMIN"; //TODO Translate from config
+            adminIconGOTooltip.m_text = ConfigurationFile.serverAdminText.Value;
             
             //Player Icon
             var iconGO = new GameObject("Player_Icon", typeof(RectTransform), typeof(Image));
@@ -579,7 +579,7 @@ namespace PvPBiomeDominions.PositionManagement.UI
             UITooltip partyButtonTooltip = btnParty.AddComponent<UITooltip>();
             partyButtonTooltip.m_tooltipPrefab = GameObject.Instantiate(
                 InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
-            partyButtonTooltip.m_text = "INVITE TO PARTY"; //TODO Translate from config
+            partyButtonTooltip.m_text = isInCurrentGroup ? ConfigurationFile.disbandPartyText.Value : ConfigurationFile.inviteToJoinPartyText.Value;
 
             playerEntriesObjects.Add(entry);
 
