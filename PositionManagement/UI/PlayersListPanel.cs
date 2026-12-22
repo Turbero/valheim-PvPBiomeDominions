@@ -566,13 +566,15 @@ namespace PvPBiomeDominions.PositionManagement.UI
                 {
                     // Execute Leave party
                     Logger.Log("Disbanding party...");
-                    Console.instance.TryRunCommand("/leave");
+                    Console.instance.TryRunCommand("leave");
+                    MessageHud.instance.ShowMessage(MessageHud.MessageType.TopLeft, ConfigurationFile.disbandPartyText.Value);
                 }
                 else
                 {
                     // Execute Invite party
                     Logger.Log($"Inviting {info.m_name} to party...");
-                    Console.instance.TryRunCommand("/invite "+info.m_name);
+                    Console.instance.TryRunCommand("invite "+info.m_name);
+                    MessageHud.instance.ShowMessage(MessageHud.MessageType.TopLeft, ConfigurationFile.inviteSentToText.Value + info.m_name);
                 }
             });
             //Party invite/leave button tooltip

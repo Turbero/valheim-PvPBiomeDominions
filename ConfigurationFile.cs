@@ -106,7 +106,9 @@ namespace PvPBiomeDominions
         public static ConfigEntry<string> greenSkullPlayersMapList;
         public static ConfigEntry<string> redSkullPlayersMapList;
         public static ConfigEntry<string> inviteToJoinPartyText;
+        public static ConfigEntry<string> disbandedPartyText;
         public static ConfigEntry<string> disbandPartyText;
+        public static ConfigEntry<string> inviteSentToText;
         
         
         //Wards creation
@@ -235,7 +237,9 @@ namespace PvPBiomeDominions
                 tombstoneDestroyAlertMessage = config("5 - Translations", "Tombstone Destroy Alert Message", "<color=red>{0} sacked and destroyed your tombstone!</color>", new ConfigDescription("Shows alert on tombstone owner screen when destroyed by a different player"));
                 forbidLootOtherTombstonesMessage = config("5 - Translations", "Forbid Loot Other Tombstones Message", "Looting other tombstones is <color=red>FORBIDDEN</color> in this biome!", new ConfigDescription("Message to show when tombstones cannot be looted in the current biome."));
                 inviteToJoinPartyText = config("5 - Translations", "Invite to Join Party Text", "Invite to Join Party", new ConfigDescription("Button name used to invite a player directly from the map players list."));
+                inviteSentToText = config("5 - Translations", "Invite Sent to Text", "Invite Sent to ", new ConfigDescription("Text at the top left screen when joining a party with the map players list button."));
                 disbandPartyText = config("5 - Translations", "Disband Party Text", "Disband Party", new ConfigDescription("Button name used to disband party from the map players list."));
+                disbandedPartyText = config("5 - Translations", "Disbanded Party Text", "Disbanded party", new ConfigDescription("Text at the top left screen when leaving a party with the map players list button."));
 
                 wardCreationInMeadows = config("6 - Ward Creation", "Ward Creation 1 - Meadows Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Meadows."));
                 wardCreationInBlackForest = config("6 - Ward Creation", "Ward Creation 2 - Black Forest Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Black Forest."));
