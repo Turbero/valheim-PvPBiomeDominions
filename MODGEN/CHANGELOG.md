@@ -2,9 +2,8 @@
 
 ## 1.8.6
 
-Little tweaks to map players list:
-  * Added admin icon to admin players on the left side of the player row. The icon and the visibility can be changed in the config file (enabled by default)
-  * Added button in each player row to invite them to your party or disband if you are already in one.
+* Added admin icon to admin players on the left side of the player row. The icon and the visibility can be changed in the config file (enabled by default)
+* Added button in each player row to invite them to your party or disband if you are already in one.
 
 ## 1.8.5
 
