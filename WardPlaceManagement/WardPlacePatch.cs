@@ -1,0 +1,103 @@
+using HarmonyLib;
+using PvPBiomeDominions.Helpers;
+using UnityEngine;
+
+namespace PvPBiomeDominions.WardPlaceManagement
+{
+    [HarmonyPatch(typeof(Player), nameof(Player.PlacePiece))]
+    public class WardPlacementPatch
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(Player __instance, Piece piece, Vector3 pos, Quaternion rot, bool doAttack, bool cheated)
+        {
+            Logger.Log("Player.PlacePiece called");
+            if (!WardUtils.IsWard(piece))
+                return true;
+
+            if (__instance != Player.m_localPlayer)
+                return true;
+
+            int currentWards = WardsDatabase.GetCount(__instance.GetPlayerName(), pos);
+
+            int maxWards = WardUtils.GetMaxWards(pos);
+
+            if (currentWards >= maxWards)
+            {
+                MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, $"You have reached the maximum number of Wards ({maxWards}) in this biome."); //TODO Translate
+                return false;
+            }
+
+            return true;
+        }
+    }
+    
+    [HarmonyPatch(typeof(WearNTear), nameof(WearNTear.OnPlaced))]
+    public class WardOnPlacedPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(WearNTear __instance)
+        {
+            Logger.Log("WearNTear.OnPlaced called");
+            if (__instance == null)
+                return;
+            
+            Piece piece = (Piece)GameManager.GetPrivateValue(__instance, "m_piece");
+            if (piece == null)
+                return;
+            
+            if (!WardUtils.IsWard(piece))
+                return;
+            
+            ZNetView nview = __instance.GetComponent<ZNetView>();
+            if (nview == null || !nview.IsValid())
+                return;
+            
+            ZDO zdo = nview.GetZDO();
+            
+            if (zdo == null)
+                return;
+            
+            string characterName = Player.m_localPlayer.GetPlayerName();
+            string biomeName = WardUtils.GetBiomeName(__instance.transform.position);
+            string zdoid = WardUtils.GetZDOID(zdo);
+            long creator = piece.GetCreator();
+            if (creator != Player.m_localPlayer.GetPlayerID())
+            {
+                Logger.Log("Creator does not match local player. Skipping RPC call.");
+                return;
+            }
+            
+            //Save in server database
+            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SaveWard", characterName, biomeName, zdoid);
+            Logger.Log("WearNTear.OnPlaced ended.");
+        }
+    }
+
+    [HarmonyPatch(typeof(WearNTear), nameof(WearNTear.Destroy))]
+    public class WardDestroyPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(WearNTear __instance)
+        {
+            Logger.Log("WearNTear.Destroy called...");
+            Piece piece = (Piece)GameManager.GetPrivateValue(__instance, "m_piece");
+            if (piece == null)
+                return;
+            if (!WardUtils.IsWard(piece))
+                return;
+
+            ZNetView nview = __instance.GetComponent<ZNetView>();
+            if (nview == null || !nview.IsValid())
+                return;
+
+            ZDO zdo = nview.GetZDO();
+            if (zdo == null)
+                return;
+            string zdoid = WardUtils.GetZDOID(zdo);
+            
+            // Delete in server database
+            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_RemoveWard", zdoid);
+            Logger.Log("WearNTear.Destroy ended");
+        }
+    }
+}

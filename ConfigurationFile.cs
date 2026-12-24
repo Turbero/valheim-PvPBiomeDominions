@@ -123,6 +123,17 @@ namespace PvPBiomeDominions
         public static ConfigEntry<Toggle> wardCreationInOcean;
         public static ConfigEntry<string> wardModsPrefabIds;
         
+        public static ConfigEntry<int> maxWardsInMeadows;
+        public static ConfigEntry<int> maxWardsInBlackForest;
+        public static ConfigEntry<int> maxWardsInSwamp;
+        public static ConfigEntry<int> maxWardsInMountain;
+        public static ConfigEntry<int> maxWardsInPlains;
+        public static ConfigEntry<int> maxWardsInMistlands;
+        public static ConfigEntry<int> maxWardsInAshlands;
+        public static ConfigEntry<int> maxWardsInDeepNorth;
+        public static ConfigEntry<int> maxWardsInOcean;
+        public static ConfigEntry<string> maxWardsInCustomBiomes;
+        
         //Tombstones
         public static ConfigEntry<Toggle> pveAllowLootOtherTombstones;
         public static ConfigEntry<Toggle> pveNoItemLoss;
@@ -251,6 +262,17 @@ namespace PvPBiomeDominions
                 wardCreationInDeepNorth = config("6 - Ward Creation", "Ward Creation 8 - Deep North Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Deep North."));
                 wardCreationInOcean = config("6 - Ward Creation", "Ward Creation 9 - Ocean Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Ocean."));
                 wardModsPrefabIds = config("6 - Ward Creation", "Ward Creation Mods PrefabIds", "Thorward", new ConfigDescription("Comma-separated list of extra ward pieces from other mods to include in the ward creation check (default = Thorward)."));
+
+                maxWardsInMeadows = config("6.1 - Wards per player", "Max Wards 1 - Meadows", -1, "Maximum guardian stones per character in Meadows. -1 = unlimited.");
+                maxWardsInBlackForest = config("6.1 - Wards per player", "Max Wards 2 - BlackForest", -1, "Maximum guardian stones per character in Black Forest. -1 = unlimited.");
+                maxWardsInSwamp = config("6.1 - Wards per player", "Max Wards 3 - Swamp", -1, "Maximum guardian stones per character in Swamp. -1 = unlimited."); 
+                maxWardsInMountain = config("6.1 - Wards per player", "Max Wards 4 - Mountain", -1, "Maximum guardian stones per character in Mountain. -1 = unlimited.");
+                maxWardsInPlains = config("6.1 - Wards per player", "Max Wards 5 - Plains", -1, "Maximum guardian stones per character in Plains. -1 = unlimited.");
+                maxWardsInMistlands = config("6.1 - Wards per player", "Max Wards 6 - Mistlands", -1, "Maximum guardian stones per character in Mistlands. -1 = unlimited.");
+                maxWardsInAshlands = config("6.1 - Wards per player", "Max Wards 7 - AshLands", -1, "Maximum guardian stones per character in Ashlands. -1 = unlimited.");
+                maxWardsInDeepNorth = config("6.1 - Wards per player", "Max Wards 8 - DeepNorth", -1, "Maximum guardian stones per character in Deep North. -1 = unlimited.");
+                maxWardsInOcean = config("6.1 - Wards per player", "Max Wards 9 - Ocean", -1, "Maximum guardian stones per character in Ocean. -1 = unlimited.");
+                maxWardsInCustomBiomes = config("6.1 - Wards per player", "Max Wards in Custom Biomes", "", "Comma separated list of custom biomes with their ward limits. Use semicolon to separate the biome name and the limit. Example: Wonderland:3;Warland:0;Doubtland:1");
 
                 showMessageWhenLootingYourTombstone = config("7 - Tombstones", "Show Message When Looting Your Tombstone", Toggle.On, new ConfigDescription("Enable/disable showing alert in your screen when your tombstone is being looted."));
                 pveAllowLootOtherTombstones = config("7.1 - Tombstones PvE", "PvE - Allow Loot Other Tombstones", Toggle.On, new ConfigDescription("If on, in PvE areas all tombstones can be looted."));

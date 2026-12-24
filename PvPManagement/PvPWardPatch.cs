@@ -1,5 +1,6 @@
 using HarmonyLib;
 using PvPBiomeDominions.RulesManagement;
+using PvPBiomeDominions.WardPlaceManagement;
 
 namespace PvPBiomeDominions.PvPManagement
 {
@@ -8,8 +9,7 @@ namespace PvPBiomeDominions.PvPManagement
     {
         static bool Prefix(Player __instance, Piece piece)
         {
-            string name = piece.name.Replace("(Clone)", "");
-            if (name.ToLowerInvariant().Contains("guard_stone") || ConfigurationFile.wardModsPrefabIds.Value.ToLowerInvariant().Contains(name.ToLowerInvariant()))
+            if (WardUtils.IsWard(piece))
             {
                 Logger.Log("Ward creation detected. Checking...");
                 if (!WardRuleManagement.IsWardCreationAllowedInCurrentBiomeRule())
