@@ -11,7 +11,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
 {
     public static class WardsDatabase
     {
-        private static readonly string FilePath = Path.Combine(Paths.ConfigPath, "PvPBiomeDominions_wards.yaml");
+        private static readonly string FilePath = Path.Combine(Paths.ConfigPath, ModPaths.WardsFile);
 
         private static Dictionary<string, List<WardBiomeEntry>> _data = new Dictionary<string, List<WardBiomeEntry>>(StringComparer.OrdinalIgnoreCase);
 

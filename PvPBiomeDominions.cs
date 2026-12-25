@@ -1,4 +1,5 @@
-﻿using BepInEx;
+﻿using System.IO;
+using BepInEx;
 using HarmonyLib;
 using UnityEngine;
 
@@ -18,6 +19,8 @@ namespace PvPBiomeDominions
 
         void Awake()
         {
+	        ModPaths.Initialize();
+	        
             ConfigurationFile.LoadConfig(this);
             
             harmony.PatchAll();
@@ -43,6 +46,18 @@ namespace PvPBiomeDominions
 		    }
 
 		    return true;
+	    }
+    }
+    
+    public static class ModPaths
+    {
+	    public static string DirectoryPath => Path.Combine(Paths.ConfigPath, "PvPBiomeDominions");
+
+	    public static string WardsFile => Path.Combine(DirectoryPath, "wards.yaml");
+
+	    public static void Initialize()
+	    {
+		    Directory.CreateDirectory(DirectoryPath);
 	    }
     }
 }
