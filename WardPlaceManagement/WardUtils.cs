@@ -25,19 +25,21 @@ namespace PvPBiomeDominions.WardPlaceManagement
 
             //Vanilla biomes
             Heightmap.Biome biome = GetBiome(biomePosition);
+            int maxWards = 0;
             switch (biome)
             {
-                case Heightmap.Biome.Meadows: return ConfigurationFile.maxWardsInMeadows.Value;
-                case Heightmap.Biome.BlackForest: return ConfigurationFile.maxWardsInBlackForest.Value;
-                case Heightmap.Biome.Swamp: return ConfigurationFile.maxWardsInSwamp.Value;
-                case Heightmap.Biome.Mountain: return ConfigurationFile.maxWardsInMountain.Value;
-                case Heightmap.Biome.Plains: return ConfigurationFile.maxWardsInPlains.Value;
-                case Heightmap.Biome.Mistlands: return ConfigurationFile.maxWardsInMistlands.Value;
-                case Heightmap.Biome.AshLands: return ConfigurationFile.maxWardsInAshlands.Value;
-                case Heightmap.Biome.DeepNorth: return ConfigurationFile.maxWardsInDeepNorth.Value;
-                case Heightmap.Biome.Ocean: return ConfigurationFile.maxWardsInOcean.Value;
-                default: return -1;
+                case Heightmap.Biome.Meadows: maxWards = ConfigurationFile.maxWardsInMeadows.Value; break;
+                case Heightmap.Biome.BlackForest: maxWards = ConfigurationFile.maxWardsInBlackForest.Value; break;
+                case Heightmap.Biome.Swamp: maxWards = ConfigurationFile.maxWardsInSwamp.Value; break;
+                case Heightmap.Biome.Mountain: maxWards = ConfigurationFile.maxWardsInMountain.Value; break;
+                case Heightmap.Biome.Plains: maxWards = ConfigurationFile.maxWardsInPlains.Value; break;
+                case Heightmap.Biome.Mistlands: maxWards = ConfigurationFile.maxWardsInMistlands.Value; break;
+                case Heightmap.Biome.AshLands: maxWards = ConfigurationFile.maxWardsInAshlands.Value; break;
+                case Heightmap.Biome.DeepNorth: maxWards = ConfigurationFile.maxWardsInDeepNorth.Value; break;
+                case Heightmap.Biome.Ocean: maxWards = ConfigurationFile.maxWardsInOcean.Value; break;
             }
+            
+            return maxWards < 0 ? int.MaxValue : maxWards;
         }
 
         public static bool IsWard(Piece piece)
