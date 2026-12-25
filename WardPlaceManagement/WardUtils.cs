@@ -93,5 +93,21 @@ namespace PvPBiomeDominions.WardPlaceManagement
             //Vanilla biomes
             return WorldGenerator.instance.GetBiome(biomePosition).ToString();
         }
+
+        public static string GetPlatformIdLocalPlayer()
+        {
+            if (Player.m_localPlayer == null)
+                return "";
+            
+            ZDOID zdoid = Player.m_localPlayer.GetZDOID();
+            foreach (ZNet.PlayerInfo pi in ZNet.instance.GetPlayerList())
+            {
+                ZDOID playerZdoid = pi.m_characterID;
+                if (zdoid.Equals(playerZdoid))
+                    return pi.m_userInfo.m_id.ToString();
+            }
+
+            return "";
+        }
     }
 }

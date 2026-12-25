@@ -34,16 +34,16 @@ namespace PvPBiomeDominions.RPC
                 MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, message);
         }
 
-        public static void RPC_SaveWard(long sender, string characterName, string biomeName, string zdoid)
+        public static void RPC_SaveWard(long sender, string yamlKey, string biomeName, string zdoid)
         {
             Logger.Log("[RPC_SaveWard] called.");
-            if (WardsDatabase.Add(characterName, biomeName, zdoid))
+            if (WardsDatabase.Add(yamlKey, biomeName, zdoid))
             {
-                Logger.Log($"Ward saved for player {characterName} in biome {biomeName} with ZDOID {zdoid}.");
+                Logger.Log($"Ward saved for player {yamlKey} in biome {biomeName} with ZDOID {zdoid}.");
             }
             else
             {
-                Logger.Log($"Failed to save Ward for player {characterName} in biome {biomeName} with ZDOID {zdoid}. It may already exist.");
+                Logger.Log($"Failed to save Ward for player {yamlKey} in biome {biomeName} with ZDOID {zdoid}. It may already exist.");
             }
         }
 

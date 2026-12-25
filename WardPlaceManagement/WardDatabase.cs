@@ -95,26 +95,26 @@ namespace PvPBiomeDominions.WardPlaceManagement
             }
         }
 
-        public static bool Add(string characterName, string biome, string zdoid)
+        public static bool Add(string yamlKey, string biome, string zdoid)
         {
             Logger.Log("Adding ward to database...");
             lock (_lock)
             {
-                if (string.IsNullOrWhiteSpace(characterName) ||
+                if (string.IsNullOrWhiteSpace(yamlKey) ||
                     string.IsNullOrWhiteSpace(biome) ||
                     string.IsNullOrWhiteSpace(zdoid))
                     return false;
 
-                if (Contains(characterName, zdoid))
+                if (Contains(yamlKey, zdoid))
                     return false;
 
-                if (!_data.TryGetValue(characterName, out var entries))
+                if (!_data.TryGetValue(yamlKey, out var entries))
                 {
                     entries = new List<WardBiomeEntry>();
-                    _data[characterName] = entries;
+                    _data[yamlKey] = entries;
                 }
 
-                WardBiomeEntry entry = GetEntry(characterName, biome);
+                WardBiomeEntry entry = GetEntry(yamlKey, biome);
 
                 if (entry == null)
                 {
@@ -135,12 +135,12 @@ namespace PvPBiomeDominions.WardPlaceManagement
             }
         }
 
-        public static bool Remove(string characterName, string zdoid)
+        public static bool Remove(string yamlKey, string zdoid)
         {
             Logger.Log("Removing ward from database...");
             lock (_lock)
             {
-                if (!_data.TryGetValue(characterName, out var entries))
+                if (!_data.TryGetValue(yamlKey, out var entries))
                     return false;
 
                 WardBiomeEntry entry = entries.FirstOrDefault(e => e.zdoids.Contains(zdoid));
@@ -154,7 +154,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
                     entries.Remove(entry);
 
                 if (entries.Count == 0)
-                    _data.Remove(characterName);
+                    _data.Remove(yamlKey);
 
                 SaveInternal();
 
@@ -167,9 +167,9 @@ namespace PvPBiomeDominions.WardPlaceManagement
             Logger.Log($"RemovingByZDOID {zdoid} from database...");
             lock (_lock)
             {
-                foreach (var character in _data.Keys.ToList())
+                foreach (var yamlKey in _data.Keys.ToList())
                 {
-                    if (Remove(character, zdoid))
+                    if (Remove(yamlKey, zdoid))
                         return true;
                 }
 

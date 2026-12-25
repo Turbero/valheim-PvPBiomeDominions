@@ -66,7 +66,8 @@ namespace PvPBiomeDominions.WardPlaceManagement
             }
             
             //Save in server database
-            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SaveWard", characterName, biomeName, zdoid);
+            string yamlKey = characterName + " - " + WardUtils.GetPlatformIdLocalPlayer();
+            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SaveWard", yamlKey, biomeName, zdoid);
             Logger.Log("WearNTear.OnPlaced ended.");
         }
     }
