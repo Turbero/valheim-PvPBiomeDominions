@@ -21,7 +21,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
             int maxWards = WardUtils.GetMaxWards(pos);
             if (currentWards >= maxWards)
             {
-                MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, $"You have reached the maximum number of Wards ({maxWards}) in this biome."); //TODO Translate
+                MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, ConfigurationFile.maxWardsReachedText.Value.Replace("{0}", maxWards.ToString()));
                 return false;
             }
 

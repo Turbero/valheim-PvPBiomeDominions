@@ -106,9 +106,10 @@ namespace PvPBiomeDominions
         public static ConfigEntry<string> greenSkullPlayersMapList;
         public static ConfigEntry<string> redSkullPlayersMapList;
         public static ConfigEntry<string> inviteToJoinPartyText;
+        public static ConfigEntry<string> inviteSentToText;
         public static ConfigEntry<string> disbandedPartyText;
         public static ConfigEntry<string> disbandPartyText;
-        public static ConfigEntry<string> inviteSentToText;
+        public static ConfigEntry<string> maxWardsReachedText;
         
         
         //Wards creation
@@ -251,7 +252,8 @@ namespace PvPBiomeDominions
                 inviteSentToText = config("5 - Translations", "Invite Sent to Text", "Invite Sent to ", new ConfigDescription("Text at the top left screen when joining a party with the map players list button."));
                 disbandPartyText = config("5 - Translations", "Disband Party Text", "Disband Party", new ConfigDescription("Button name used to disband party from the map players list."));
                 disbandedPartyText = config("5 - Translations", "Disbanded Party Text", "Disbanded party", new ConfigDescription("Text at the top left screen when leaving a party with the map players list button."));
-
+                maxWardsReachedText = config("5 - Translations", "Max Wards Reached Text", "You have reached the maximum number of wards allowed ({0}) in this biome!", new ConfigDescription("Text at the center screen when trying to place a ward and the player has reached the maximum number of wards allowed in this biome. {0} is the maximum amount."));
+                
                 wardCreationInMeadows = config("6 - Ward Creation", "Ward Creation 1 - Meadows Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Meadows."));
                 wardCreationInBlackForest = config("6 - Ward Creation", "Ward Creation 2 - Black Forest Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Black Forest."));
                 wardCreationInSwamp = config("6 - Ward Creation", "Ward Creation 3 - Swamp Rule", Toggle.On, new ConfigDescription("Enable/disable if the player can place wards in Swamp."));
