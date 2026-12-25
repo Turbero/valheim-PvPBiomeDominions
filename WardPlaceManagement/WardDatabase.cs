@@ -29,6 +29,8 @@ namespace PvPBiomeDominions.WardPlaceManagement
             Logger.Log("Loading wards database.");
             lock (_lock)
             {
+                
+                WardDatabaseFileWatcher.Initialize(FilePath);
                 if (!File.Exists(FilePath))
                 {
                     _data = new Dictionary<string, List<WardBiomeEntry>>(StringComparer.OrdinalIgnoreCase);
