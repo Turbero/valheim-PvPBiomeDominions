@@ -18,9 +18,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 return true;
 
             int currentWards = WardsDatabase.GetCount(__instance.GetPlayerName(), pos);
-
             int maxWards = WardUtils.GetMaxWards(pos);
-
             if (currentWards >= maxWards)
             {
                 MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, $"You have reached the maximum number of Wards ({maxWards}) in this biome."); //TODO Translate
@@ -76,8 +74,17 @@ namespace PvPBiomeDominions.WardPlaceManagement
     [HarmonyPatch(typeof(WearNTear), nameof(WearNTear.Destroy))]
     public class WardDestroyPatch
     {
-        [HarmonyPostfix]
-        public static void Postfix(WearNTear __instance)
+        public static void Prefix(WearNTear __instance, out ZDO __state)
+        {
+            //Save zdo before destruction
+            __state = null;
+            ZNetView nview = __instance.GetComponent<ZNetView>();
+            if (nview == null || !nview.IsValid())
+                return;
+            __state = nview.GetZDO();
+        }
+        
+        public static void Postfix(WearNTear __instance, ZDO __state)
         {
             Logger.Log("WearNTear.Destroy called...");
             Piece piece = (Piece)GameManager.GetPrivateValue(__instance, "m_piece");
@@ -85,15 +92,8 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 return;
             if (!WardUtils.IsWard(piece))
                 return;
-
-            ZNetView nview = __instance.GetComponent<ZNetView>();
-            if (nview == null || !nview.IsValid())
-                return;
-
-            ZDO zdo = nview.GetZDO();
-            if (zdo == null)
-                return;
-            string zdoid = WardUtils.GetZDOID(zdo);
+            
+            string zdoid = WardUtils.GetZDOID(__state);
             
             // Delete in server database
             ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_RemoveWard", zdoid);
