@@ -11,7 +11,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
 {
     public static class WardsDatabase
     {
-        private static readonly string FilePath = Path.Combine(Paths.ConfigPath, "PvPBiomeDominions_guardian_stones.yaml");
+        private static readonly string FilePath = Path.Combine(Paths.ConfigPath, "PvPBiomeDominions_wards.yaml");
 
         private static Dictionary<string, List<WardBiomeEntry>> _data = new Dictionary<string, List<WardBiomeEntry>>(StringComparer.OrdinalIgnoreCase);
 
@@ -162,7 +162,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
 
         public static bool RemoveByZDOID(string zdoid)
         {
-            Logger.Log("RemovingByZDOID from database...");
+            Logger.Log($"RemovingByZDOID {zdoid} from database...");
             lock (_lock)
             {
                 foreach (var character in _data.Keys.ToList())
@@ -205,12 +205,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 Logger.LogError($"Error saving Wards database: {ex}");
             }
         }
-        
-        /*private static readonly ISerializer _serializer =
-            new SerializerBuilder().Build();
-
-        private static readonly IDeserializer _deserializer =
-            new DeserializerBuilder().Build();*/
 
         public static string Serialize()
         {

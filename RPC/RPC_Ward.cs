@@ -36,6 +36,7 @@ namespace PvPBiomeDominions.RPC
 
         public static void RPC_SaveWard(long sender, string characterName, string biomeName, string zdoid)
         {
+            Logger.Log("[RPC_SaveWard] called.");
             if (WardsDatabase.Add(characterName, biomeName, zdoid))
             {
                 Logger.Log($"Ward saved for player {characterName} in biome {biomeName} with ZDOID {zdoid}.");
@@ -48,6 +49,7 @@ namespace PvPBiomeDominions.RPC
 
         public static void RPC_RemoveWard(long sender, string zdoid)
         {
+            Logger.Log("[RPC_RemoveWard] called.");
             if (WardsDatabase.RemoveByZDOID(zdoid))
             {
                 Logger.Log($"Ward with ZDOID {zdoid} removed from database.");
