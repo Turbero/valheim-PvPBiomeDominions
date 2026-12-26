@@ -7,7 +7,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
     public static class WardUtils
     {
 
-        public static int GetMaxWards(Vector3 biomePosition)
+        public static int GetMaxWardsAllowedInBiome(Vector3 mapPosition)
         {
             //Custom biome
             if (!string.IsNullOrEmpty(ConfigurationFile.wardCreationForbiddenInCustomBiomes.Value) && Minimap.instance != null)
@@ -24,7 +24,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
             }
 
             //Vanilla biomes
-            Heightmap.Biome biome = GetBiome(biomePosition);
+            Heightmap.Biome biome = GetBiome(mapPosition);
             int maxWards = 0;
             switch (biome)
             {
@@ -57,20 +57,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 return null;
 
             return zdo.m_uid.UserID + ":" + zdo.m_uid.ID;
-        }
-
-        public static string GetCharacterName(long playerId)
-        {
-            if (ZNet.instance == null)
-                return null;
-
-            foreach (ZNet.PlayerInfo player in ZNet.instance.GetPlayerList())
-            {
-                if (player.m_characterID.ID == playerId)
-                    return player.m_name;
-            }
-
-            return null;
         }
 
         public static Heightmap.Biome GetBiome(Vector3 position)

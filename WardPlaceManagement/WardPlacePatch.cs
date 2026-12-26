@@ -17,8 +17,10 @@ namespace PvPBiomeDominions.WardPlaceManagement
             if (__instance != Player.m_localPlayer)
                 return true;
 
-            int currentWards = WardsDatabase.GetCount(__instance.GetPlayerName(), pos);
-            int maxWards = WardUtils.GetMaxWards(pos);
+            string yamlKey = WardsDatabase.GetWardsYamlKeyLocalPlayer();
+            int currentWards = WardsDatabase.GetCount(yamlKey, pos);
+            int maxWards = WardUtils.GetMaxWardsAllowedInBiome(pos);
+            Logger.Log($"Current Wards: {currentWards}, Max Wards: {maxWards}");
             if (currentWards >= maxWards)
             {
                 MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, ConfigurationFile.maxWardsReachedText.Value.Replace("{0}", maxWards.ToString()));
@@ -55,7 +57,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
             if (zdo == null)
                 return;
             
-            string characterName = Player.m_localPlayer.GetPlayerName();
             string biomeName = WardUtils.GetBiomeName(__instance.transform.position);
             string zdoid = WardUtils.GetZDOID(zdo);
             long creator = piece.GetCreator();
@@ -66,7 +67,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
             }
             
             //Save in server database
-            string yamlKey = characterName + " - " + WardUtils.GetPlatformIdLocalPlayer();
+            string yamlKey = WardsDatabase.GetWardsYamlKeyLocalPlayer();
             ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SaveWard", yamlKey, biomeName, zdoid);
             Logger.Log("WearNTear.OnPlaced ended.");
         }

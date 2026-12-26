@@ -18,7 +18,7 @@ namespace PvPBiomeDominions.RPC
             ZRoutedRpc.instance.Register("RPC_ResponsePlayerRelevantInfo", new Action<long, ZPackage>(RPC_PlayersListPanel.RPC_ResponsePlayerRelevantInfo));
             ZRoutedRpc.instance.Register("RPC_AddKillToKiller", new Action<long, string>(PvPKillCountPatch.RPC_AddKillToKiller));
             ZRoutedRpc.instance.Register("RPC_LogoutMessage", new Action<long, string>(RPC_Communication.PlayerLogoutRPC));
-            ZRoutedRpc.instance.Register("RPC_RequestWardPlacement", new Action<long, long, string, Vector3>(RPC_Ward.RPC_RequestWardPlacement));
+            ZRoutedRpc.instance.Register("RPC_RequestWardPlacement", new Action<long, string, Vector3>(RPC_Ward.RPC_RequestWardPlacement));
             ZRoutedRpc.instance.Register("RPC_SaveWard", new Action<long, string, string, string>(RPC_Ward.RPC_SaveWard));
             ZRoutedRpc.instance.Register("RPC_RemoveWard", new Action<long, string>(RPC_Ward.RPC_RemoveWard));
             

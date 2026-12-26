@@ -71,24 +71,29 @@ namespace PvPBiomeDominions.WardPlaceManagement
             
             WardDatabaseSync.BroadcastDatabase();
         }
+        
+        public static string GetWardsYamlKeyLocalPlayer()
+        {
+            return Player.m_localPlayer.GetPlayerName() + " - " + WardUtils.GetPlatformIdLocalPlayer();
+        }
 
-        public static int GetCount(string characterName, Vector3 biomePosition)
+        public static int GetCount(string yamlKey, Vector3 biomePosition)
         {
             string biome = WardUtils.GetBiomeName(biomePosition);
             
             lock (_lock)
             {
-                WardBiomeEntry entry = GetEntry(characterName, biome);
+                WardBiomeEntry entry = GetEntry(yamlKey, biome);
 
                 return entry?.zdoids.Count ?? 0;
             }
         }
 
-        public static bool Contains(string characterName, string zdoid)
+        public static bool Contains(string yamlKey, string zdoid)
         {
             lock (_lock)
             {
-                if (!_data.TryGetValue(characterName, out var entries))
+                if (!_data.TryGetValue(yamlKey, out var entries))
                     return false;
 
                 return entries.Any(entry => entry.zdoids.Contains(zdoid));
@@ -177,11 +182,11 @@ namespace PvPBiomeDominions.WardPlaceManagement
             }
         }
 
-        private static WardBiomeEntry GetEntry(string characterName, string biome) {
-            if (string.IsNullOrWhiteSpace(characterName))
+        private static WardBiomeEntry GetEntry(string yamlKey, string biome) {
+            if (string.IsNullOrWhiteSpace(yamlKey))
                 return null;
 
-            if (!_data.TryGetValue(characterName, out var entries))
+            if (!_data.TryGetValue(yamlKey, out var entries))
                 return null;
 
             return entries.FirstOrDefault(e => string.Equals(e.biome, biome, StringComparison.OrdinalIgnoreCase));
