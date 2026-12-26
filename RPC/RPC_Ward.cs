@@ -5,35 +5,6 @@ namespace PvPBiomeDominions.RPC
 {
     public static class RPC_Ward
     {
-        public static void RPC_RequestWardPlacement(long sender, string yamlKey, Vector3 mapPosition)
-        {
-            Logger.Log("RPC_RequestWardPlacement called.");
-            if (!ZNet.instance.IsServer())
-                return;
-            int maximum = WardUtils.GetMaxWardsAllowedInBiome(mapPosition);
-            if (maximum < 0)
-            {
-                WardPlacementResult(true, "");
-                return;
-            }
-            int current = WardsDatabase.GetCount(yamlKey, mapPosition);
-
-            bool allowed = current < maximum;
-            string message = allowed
-                ? ""
-                : $"You have reached the maximum number of Wards ({maximum}) in this biome."; //TODO Translate
-            WardPlacementResult(allowed, message);
-        }
-
-        private static void WardPlacementResult(bool allowed, string message) {
-            Logger.Log("WardPlacementResult called.");
-            Player player = Player.m_localPlayer;
-            if (player == null)
-                return;
-            if (!allowed)
-                MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, message);
-        }
-
         public static void RPC_SaveWard(long sender, string yamlKey, string biomeName, string zdoid)
         {
             Logger.Log("[RPC_SaveWard] called.");
