@@ -194,5 +194,69 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 _data = loaded ?? new Dictionary<string, List<WardBiomeEntry>>();
             }
         }
+
+        public static bool SetWards(string platformId, string biomeName, int newAmount)
+        {
+            Logger.Log($"SetWards called for platformId {platformId} and biome {biomeName}.");
+            lock (_lock)
+            {
+                bool found = false;
+                foreach (var yamlKey in _data.Keys.ToList())
+                {
+                    if (yamlKey.Contains(platformId))
+                    {
+                        WardBiomeEntry entry = GetEntry(yamlKey, biomeName);
+                        if (entry != null)
+                        {
+                            entry.count = newAmount;
+                            found = true;
+                        }
+                    }
+                }
+
+                if (found)
+                {
+                    SaveInternal();
+                    return true;
+                }
+                else
+                {
+                    Logger.Log($"No entries found for platformId {platformId} and biome {biomeName}.");
+                    return false;
+                }
+            }
+        }
+
+        public static bool ResetWards(string platformId, string biomeName)
+        {
+            Logger.Log($"ResetWards called for platformId {platformId} and biome {biomeName}.");
+            lock (_lock)
+            {
+                bool found = false;
+                foreach (var yamlKey in _data.Keys.ToList())
+                {
+                    if (!found && yamlKey.Contains(platformId))
+                    {
+                        if (biomeName != null)
+                        {
+                            WardBiomeEntry entry = GetEntry(yamlKey, biomeName);
+                            if (entry != null)
+                            {
+                                entry.count = 0;
+                                found = true;
+                            }
+                        }
+                        else
+                        {
+                            _data.Remove(yamlKey);
+                        }
+                    }
+                }
+
+                SaveInternal();
+                return true;
+                
+            }
+        }
     }
 }

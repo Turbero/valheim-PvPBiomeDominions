@@ -81,7 +81,7 @@
       <HintPath>..\..\Libs\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.ImageConversionModule">
-      <HintPath>..\..\Libs\backup-pre-callToArms\UnityEngine.ImageConversionModule.dll</HintPath>
+      <HintPath>..\..\Libs\pre-CallToArms\UnityEngine.ImageConversionModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
       <HintPath>..\..\Libs\UnityEngine.TextRenderingModule.dll</HintPath>
@@ -139,6 +139,7 @@
     <Compile Include="TombstoneManagement\DeathPinPatch.cs" />
     <Compile Include="TombstoneManagement\TombStoneAlertsPatch.cs" />
     <Compile Include="WardPlaceManagement\WardBiomeEntry.cs" />
+    <Compile Include="WardPlaceManagement\WardCommands.cs" />
     <Compile Include="WardPlaceManagement\WardDatabase.cs" />
     <Compile Include="WardPlaceManagement\WardDatabaseSync.cs" />
     <Compile Include="WardPlaceManagement\WardsDatabaseFileWatcher.cs" />

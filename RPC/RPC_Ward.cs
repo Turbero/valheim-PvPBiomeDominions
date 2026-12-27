@@ -29,5 +29,30 @@ namespace PvPBiomeDominions.RPC
                 Logger.Log($"Failed to remove Ward with creatorId {creatorId}. It may not exist in the database.");
             }
         }
+
+        public static void RPC_SetWards(long sender, string platformId, string biomeName, int newAmount)
+        {
+            Logger.Log("[RPC_SetWards] called.");
+            if (WardsDatabase.SetWards(platformId, biomeName, newAmount))
+            {
+                Logger.Log($"Wards set for platformId {platformId} in biome {biomeName} to {newAmount}.");
+            }
+            else
+            {
+                Logger.Log($"Failed to set Wards for platformId {platformId} in biome {biomeName}.");
+            }
+        }
+        
+        public static void RPC_ResetWards(long sender, string platformId, string biomeName) {
+            Logger.Log("[RPC_ResetWards] called.");
+            if (WardsDatabase.ResetWards(platformId, biomeName))
+            {
+                Logger.Log($"Wards reset for platformId {platformId} in biome {biomeName}.");
+            }
+            else
+            {
+                Logger.Log($"Failed to reset Wards for platformId {platformId} in biome {biomeName}.");
+            }
+        }
     }
 }
