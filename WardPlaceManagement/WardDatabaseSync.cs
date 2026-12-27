@@ -16,7 +16,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
     
     public static class WardDatabaseSync
     {
-        // CLIENTE: solicita la base de datos inicial.
+        // Client requests initial database content
         public static void RequestDatabase()
         {
             if (ZNet.instance == null || ZNet.instance.IsServer())
@@ -25,7 +25,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
             ZRoutedRpc.instance.InvokeRoutedRPC("RPC_RequestDatabase");
         }
 
-        // SERVIDOR: recibe una petición de un cliente.
+        // Server receives request from client
         public static void RPC_RequestDatabase(long sender)
         {
             if (!ZNet.instance.IsServer())
@@ -34,7 +34,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
             SendDatabase(sender);
         }
 
-        // SERVIDOR: envía la base de datos.
+        // Server sends current content to everyone
         public static void BroadcastDatabase()
         {
             SendDatabase(ZRoutedRpc.Everybody);
@@ -48,10 +48,10 @@ namespace PvPBiomeDominions.WardPlaceManagement
             ZRoutedRpc.instance.InvokeRoutedRPC(target, "RPC_ReceiveDatabase", package);
         }
 
-        // CLIENTE: recibe y carga la base de datos.
+        // Client receives and updates local data
         public static void RPC_ReceiveDatabase(long sender, ZPackage package)
         {
-            if (ZNet.instance == null || ZNet.instance.IsServer()) //Avoid sending server itself
+            if (ZNet.instance == null || ZNet.instance.IsServer()) //Avoid sending to server itself
                 return;
 
             string yaml = package.ReadString();
