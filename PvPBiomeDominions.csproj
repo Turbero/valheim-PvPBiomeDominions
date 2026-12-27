@@ -141,6 +141,7 @@
     <Compile Include="WardPlaceManagement\WardBiomeEntry.cs" />
     <Compile Include="WardPlaceManagement\WardDatabase.cs" />
     <Compile Include="WardPlaceManagement\WardDatabaseSync.cs" />
+    <Compile Include="WardPlaceManagement\WardsDatabaseFileWatcher.cs" />
     <Compile Include="WardPlaceManagement\WardUtils.cs" />
     <Compile Include="WardPlaceManagement\WardPlacePatch.cs" />
   </ItemGroup>

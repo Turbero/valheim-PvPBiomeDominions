@@ -17,7 +17,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
             if (__instance != Player.m_localPlayer)
                 return true;
 
-            string yamlKey = WardsDatabase.GetWardsYamlKeyLocalPlayer();
+            string yamlKey = WardsDatabase.GetWardsYamlKeyLocalPlayer(__instance.GetPlayerID());
             int currentWards = WardsDatabase.GetCount(yamlKey, pos);
             int maxWards = WardUtils.GetMaxWardsAllowedInBiome(pos);
             Logger.Log($"Current Wards: {currentWards}, Max Wards: {maxWards}");
@@ -44,31 +44,20 @@ namespace PvPBiomeDominions.WardPlaceManagement
             Piece piece = (Piece)GameManager.GetPrivateValue(__instance, "m_piece");
             if (piece == null)
                 return;
-            
             if (!WardUtils.IsWard(piece))
                 return;
             
-            ZNetView nview = __instance.GetComponent<ZNetView>();
-            if (nview == null || !nview.IsValid())
-                return;
-            
-            ZDO zdo = nview.GetZDO();
-            
-            if (zdo == null)
-                return;
-            
             string biomeName = WardUtils.GetBiomeName(__instance.transform.position);
-            string zdoid = WardUtils.GetZDOID(zdo);
-            long creator = piece.GetCreator();
-            if (creator != Player.m_localPlayer.GetPlayerID())
+            long creatorId = piece.GetCreator();
+            if (creatorId != Player.m_localPlayer.GetPlayerID())
             {
                 Logger.Log("Creator does not match local player. Skipping RPC call.");
                 return;
             }
             
             //Save in server database
-            string yamlKey = WardsDatabase.GetWardsYamlKeyLocalPlayer();
-            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SaveWard", yamlKey, biomeName, zdoid);
+            string yamlKey = WardsDatabase.GetWardsYamlKeyLocalPlayer(creatorId);
+            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SaveWard", yamlKey, biomeName);
             Logger.Log("WearNTear.OnPlaced ended.");
         }
     }
@@ -76,17 +65,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
     [HarmonyPatch(typeof(WearNTear), nameof(WearNTear.Destroy))]
     public class WardDestroyPatch
     {
-        public static void Prefix(WearNTear __instance, out ZDO __state)
-        {
-            //Save zdo before destruction
-            __state = null;
-            ZNetView nview = __instance.GetComponent<ZNetView>();
-            if (nview == null || !nview.IsValid())
-                return;
-            __state = nview.GetZDO();
-        }
-        
-        public static void Postfix(WearNTear __instance, ZDO __state)
+        public static void Postfix(WearNTear __instance)
         {
             Logger.Log("WearNTear.Destroy called...");
             Piece piece = (Piece)GameManager.GetPrivateValue(__instance, "m_piece");
@@ -94,11 +73,12 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 return;
             if (!WardUtils.IsWard(piece))
                 return;
-            
-            string zdoid = WardUtils.GetZDOID(__state);
+
+            string biomeName = WardUtils.GetBiomeName(__instance.transform.position);
+            long creatorId = piece.GetCreator();
             
             // Delete in server database
-            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_RemoveWard", zdoid);
+            ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_RemoveWard", creatorId, biomeName);
             Logger.Log("WearNTear.Destroy ended");
         }
     }

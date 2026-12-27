@@ -49,22 +49,10 @@ namespace PvPBiomeDominions.WardPlaceManagement
                         ? new Dictionary<string, List<WardBiomeEntry>>(loaded, StringComparer.OrdinalIgnoreCase)
                         : new Dictionary<string, List<WardBiomeEntry>>(StringComparer.OrdinalIgnoreCase);
 
-                    foreach (var entries in _data.Values)
-                    {
-                        if (entries == null)
-                            continue;
-
-                        foreach (var entry in entries)
-                        {
-                            if (entry.zdoids == null)
-                                entry.zdoids = new List<string>();
-                        }
-                    }
                 }
                 catch (Exception ex)
                 {
                     Logger.LogError($"Error loading Wards database: {ex}");
-
                     _data = new Dictionary<string, List<WardBiomeEntry>>(StringComparer.OrdinalIgnoreCase);
                 }
             }
@@ -72,9 +60,9 @@ namespace PvPBiomeDominions.WardPlaceManagement
             WardDatabaseSync.BroadcastDatabase();
         }
         
-        public static string GetWardsYamlKeyLocalPlayer()
+        public static string GetWardsYamlKeyLocalPlayer(long creatorId)
         {
-            return Player.m_localPlayer.GetPlayerName() + " - " + WardUtils.GetPlatformIdLocalPlayer();
+            return Player.m_localPlayer.GetPlayerName() + " - " + creatorId + " - " + WardUtils.GetPlatformIdLocalPlayer();
         }
 
         public static int GetCount(string yamlKey, Vector3 biomePosition)
@@ -84,33 +72,17 @@ namespace PvPBiomeDominions.WardPlaceManagement
             lock (_lock)
             {
                 WardBiomeEntry entry = GetEntry(yamlKey, biome);
-
-                return entry?.zdoids.Count ?? 0;
+                return entry?.count ?? 0;
             }
         }
 
-        public static bool Contains(string yamlKey, string zdoid)
-        {
-            lock (_lock)
-            {
-                if (!_data.TryGetValue(yamlKey, out var entries))
-                    return false;
-
-                return entries.Any(entry => entry.zdoids.Contains(zdoid));
-            }
-        }
-
-        public static bool Add(string yamlKey, string biome, string zdoid)
+        public static bool Add(string yamlKey, string biome)
         {
             Logger.Log("Adding ward to database...");
             lock (_lock)
             {
                 if (string.IsNullOrWhiteSpace(yamlKey) ||
-                    string.IsNullOrWhiteSpace(biome) ||
-                    string.IsNullOrWhiteSpace(zdoid))
-                    return false;
-
-                if (Contains(yamlKey, zdoid))
+                    string.IsNullOrWhiteSpace(biome))
                     return false;
 
                 if (!_data.TryGetValue(yamlKey, out var entries))
@@ -120,27 +92,23 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 }
 
                 WardBiomeEntry entry = GetEntry(yamlKey, biome);
-
                 if (entry == null)
                 {
                     entry = new WardBiomeEntry
                     {
                         biome = biome,
-                        zdoids = new List<string>()
+                        count = 0,
                     };
-
                     entries.Add(entry);
                 }
-
-                entry.zdoids.Add(zdoid);
-
+                entry.count++;
+                
                 SaveInternal();
-
                 return true;
             }
         }
 
-        public static bool Remove(string yamlKey, string zdoid)
+        public static bool Remove(string yamlKey, string biomeName)
         {
             Logger.Log("Removing ward from database...");
             lock (_lock)
@@ -148,34 +116,31 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 if (!_data.TryGetValue(yamlKey, out var entries))
                     return false;
 
-                WardBiomeEntry entry = entries.FirstOrDefault(e => e.zdoids.Contains(zdoid));
-
+                WardBiomeEntry entry = entries.FirstOrDefault(e => e.biome.Equals(biomeName, StringComparison.OrdinalIgnoreCase));
                 if (entry == null)
                     return false;
 
-                entry.zdoids.Remove(zdoid);
-
-                if (entry.zdoids.Count == 0)
+                entry.count--;
+                if (entry.count == 0)
                     entries.Remove(entry);
-
                 if (entries.Count == 0)
                     _data.Remove(yamlKey);
 
                 SaveInternal();
-
                 return true;
             }
         }
 
-        public static bool RemoveByZDOID(string zdoid)
+        public static bool RemoveByCreatorId(long creatorId, string biomeName)
         {
-            Logger.Log($"RemovingByZDOID {zdoid} from database...");
+            Logger.Log($"RemoveByCreatorId {creatorId} and {biomeName}from database...");
             lock (_lock)
             {
                 foreach (var yamlKey in _data.Keys.ToList())
                 {
-                    if (Remove(yamlKey, zdoid))
-                        return true;
+                    if (yamlKey.Contains(" - " + creatorId + " - "))
+                        if (Remove(yamlKey, biomeName))
+                            return true;
                 }
 
                 return false;

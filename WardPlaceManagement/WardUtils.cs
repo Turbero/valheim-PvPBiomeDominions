@@ -51,14 +51,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
             return name.ToLowerInvariant().Contains("guard_stone") || ConfigurationFile.wardModsPrefabIds.Value.ToLowerInvariant().Contains(name.ToLowerInvariant());
         }
 
-        public static string GetZDOID(ZDO zdo)
-        {
-            if (zdo == null)
-                return null;
-
-            return zdo.m_uid.UserID + ":" + zdo.m_uid.ID;
-        }
-
         public static Heightmap.Biome GetBiome(Vector3 position)
         {
             return WorldGenerator.instance.GetBiome(position);

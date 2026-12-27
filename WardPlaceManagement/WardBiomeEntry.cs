@@ -6,6 +6,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
     {
         public string biome { get; set; }
 
-        public List<string> zdoids { get; set; } = new List<string>();
+        public int count { get; set; }
     }
 }
