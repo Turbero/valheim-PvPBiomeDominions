@@ -38,7 +38,7 @@ namespace PvPBiomeDominions.PositionManagement
     }
 
     [HarmonyPatch(typeof(Player), nameof(Player.OnSpawned))]
-    public class PlayerOnSpawnedPatch
+    public class PlayerOnSpawnedPositionPatch
     {
         public static void Postfix(Player __instance)
         {
