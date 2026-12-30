@@ -129,5 +129,22 @@ namespace PvPBiomeDominions.Helpers
                 ZNet.instance.GetAdminList().Contains(steamID);
             return serverAdmin;
         }
+        
+
+        public static string GetPlatformIdLocalPlayer()
+        {
+            if (Player.m_localPlayer == null)
+                return "";
+            
+            ZDOID zdoid = Player.m_localPlayer.GetZDOID();
+            foreach (ZNet.PlayerInfo pi in ZNet.instance.GetPlayerList())
+            {
+                ZDOID playerZdoid = pi.m_characterID;
+                if (zdoid.Equals(playerZdoid))
+                    return pi.m_userInfo.m_id.ToString();
+            }
+
+            return "";
+        }
     }
 }

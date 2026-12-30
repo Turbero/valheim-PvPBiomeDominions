@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using BepInEx;
+using PvPBiomeDominions.FilesManagement;
+using PvPBiomeDominions.Helpers;
 using UnityEngine;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
@@ -62,7 +64,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
         
         public static string GetWardsYamlKeyLocalPlayer(long creatorId)
         {
-            return Player.m_localPlayer.GetPlayerName() + " - " + creatorId + " - " + WardUtils.GetPlatformIdLocalPlayer();
+            return Player.m_localPlayer.GetPlayerName() + " - " + creatorId + " - " + GameManager.GetPlatformIdLocalPlayer();
         }
 
         public static int GetCount(string yamlKey, Vector3 biomePosition)
