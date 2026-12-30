@@ -1,5 +1,6 @@
 using System;
 using HarmonyLib;
+using PvPBiomeDominions.PositionManagement.PlayersDatabase;
 using PvPBiomeDominions.PositionManagement.UI;
 using PvPBiomeDominions.PvPManagement;
 using PvPBiomeDominions.WardPlaceManagement;
@@ -21,11 +22,20 @@ namespace PvPBiomeDominions.RPC
             ZRoutedRpc.instance.Register("RPC_RemoveWard", new Action<long, long, string>(RPC_Ward.RPC_RemoveWard));
             ZRoutedRpc.instance.Register("RPC_SetWards", new Action<long, string, string, int>(RPC_Ward.RPC_SetWards));
             ZRoutedRpc.instance.Register("RPC_ResetWards", new Action<long, string, string>(RPC_Ward.RPC_ResetWards));
-
+            
+            ZRoutedRpc.instance.Register("RPC_RequestPlayerDataDatabase", PlayerDataDatabaseSync.RPC_RequestPlayerDataDatabase);
+            ZRoutedRpc.instance.Register<ZPackage>("RPC_ReceivePlayerDataDatabase", PlayerDataDatabaseSync.RPC_ReceivePlayerDataDatabase);
+            ZRoutedRpc.instance.Register("RPC_SavePlayerDataClient", RPC_PlayerData.RPC_SavePlayerDataClient);
+            ZRoutedRpc.instance.Register<ZPackage>("RPC_SavePlayerDataServer", RPC_PlayerData.RPC_SavePlayerDataServer);
+            ZRoutedRpc.instance.Register("RPC_RemovePlayerData", new Action<long, string>(RPC_PlayerData.RPC_RemovePlayerData));
+            
             if (ZNet.instance == null)
                 return;
             if (ZNet.instance.IsServer())
+            {
                 WardsDatabase.Load();
+                PlayerDataDatabase.Load();
+            }
         }
     }
 }
