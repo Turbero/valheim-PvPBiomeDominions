@@ -81,7 +81,7 @@
       <HintPath>..\..\Libs\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.ImageConversionModule">
-      <HintPath>..\..\Libs\pre-CallToArms\UnityEngine.ImageConversionModule.dll</HintPath>
+      <HintPath>..\..\Libs\backup-pre-callToArms\UnityEngine.ImageConversionModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
       <HintPath>..\..\Libs\UnityEngine.TextRenderingModule.dll</HintPath>
@@ -98,6 +98,8 @@
     <Compile Include="CommunicationManagement\LogoutPatch.cs" />
     <Compile Include="ConfigurationFile.cs" />
     <Compile Include="ControllerUtils.cs" />
+    <Compile Include="FilesManagement\FileWatcherRefresher.cs" />
+    <Compile Include="FilesManagement\ModPaths.cs" />
     <Compile Include="ForbiddenManagement\ForbiddenAttackPatch.cs" />
     <Compile Include="ForbiddenManagement\ForbiddenEquipPatch.cs" />
     <Compile Include="Helpers\EpicMMOSystem_API.cs" />
@@ -113,6 +115,11 @@
     <Compile Include="Others\DayMessagePatch.cs" />
     <Compile Include="Others\ShipDamage.cs" />
     <Compile Include="PositionManagement\MinimapUpdatePatch.cs" />
+    <Compile Include="PositionManagement\PlayersDatabase\PlayerDataEntry.cs" />
+    <Compile Include="PositionManagement\PlayersDatabase\PlayerDataDatabase.cs" />
+    <Compile Include="PositionManagement\PlayersDatabase\PlayerDataFileWatcher.cs" />
+    <Compile Include="PositionManagement\PlayersDatabase\PlayerDataDatabaseSync.cs" />
+    <Compile Include="PositionManagement\PlayersDatabase\PlayerDataPatch.cs" />
     <Compile Include="PositionManagement\PositionPatch.cs" />
     <Compile Include="PositionManagement\UI\PlayerEntry.cs" />
     <Compile Include="PositionManagement\UI\PlayerListEnums.cs" />
@@ -126,6 +133,7 @@
     <Compile Include="PvPManagement\PvPPatch.cs" />
     <Compile Include="PvPManagement\PvPProtectionBuffPatch.cs" />
     <Compile Include="PvPManagement\PvPWardPatch.cs" />
+    <Compile Include="RPC\RPC_PlayerData.cs" />
     <Compile Include="RPC\RPC_Ward.cs" />
     <Compile Include="RPC\RPC_Communication.cs" />
     <Compile Include="RPC\RPC_PlayerRelevantInfo.cs" />
