@@ -1,6 +1,7 @@
-﻿using System.IO;
-using BepInEx;
+﻿using BepInEx;
 using HarmonyLib;
+using PvPBiomeDominions.FilesManagement;
+using PvPBiomeDominions.WardPlaceManagement;
 using UnityEngine;
 
 namespace PvPBiomeDominions
@@ -25,6 +26,23 @@ namespace PvPBiomeDominions
             
             harmony.PatchAll();
         }
+        
+        private void Start()
+        {
+	        StartCoroutine(WaitForNetworking());
+        }
+
+        private System.Collections.IEnumerator WaitForNetworking()
+        {
+	        // Wait until full networking initialization
+	        while (ZRoutedRpc.instance == null || ZNet.instance == null)
+		        yield return new WaitForSeconds(1f);
+            
+	        // Commands registration
+	        WardCommands.RegisterConsoleCommand();
+            
+	        Logger.LogInfo($"Console commands registered successfully. IsServer: {ZNet.instance.IsServer().ToString().ToUpperInvariant()}");
+        }
 
         void onDestroy()
         {
@@ -46,18 +64,6 @@ namespace PvPBiomeDominions
 		    }
 
 		    return true;
-	    }
-    }
-    
-    public static class ModPaths
-    {
-	    public static string DirectoryPath => Path.Combine(Paths.ConfigPath, "PvPBiomeDominions");
-
-	    public static string WardsFile => Path.Combine(DirectoryPath, "wards.yaml");
-
-	    public static void Initialize()
-	    {
-		    Directory.CreateDirectory(DirectoryPath);
 	    }
     }
 }
