@@ -30,10 +30,10 @@ namespace PvPBiomeDominions.RPC
             }
         }
 
-        public static void RPC_SetWards(long sender, string platformId, string biomeName, int newAmount)
+        public static void RPC_SetWards(long sender, string platformId, string biomeName, string newAmount)
         {
             Logger.Log("[RPC_SetWards] called.");
-            if (WardsDatabase.SetWards(platformId, biomeName, newAmount))
+            if (int.TryParse(newAmount, out int parsedAmount) && WardsDatabase.SetWards(platformId, biomeName, parsedAmount))
             {
                 Logger.Log($"Wards set for platformId {platformId} in biome {biomeName} to {newAmount}.");
             }

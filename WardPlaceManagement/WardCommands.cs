@@ -6,7 +6,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
     {
         public static void RegisterConsoleCommand()
         {
-            new Terminal.ConsoleCommand("pvpbd_set_wards", "[player] [biome]", args =>
+            new Terminal.ConsoleCommand("pvpbd_set_wards", "[platformId] [biome] [newAmount]", args =>
             {
                 if (Player.m_localPlayer == null) return;
                 if (!GameManager.IsAdmin(Player.m_localPlayer.GetPlayerName()))
@@ -15,15 +15,15 @@ namespace PvPBiomeDominions.WardPlaceManagement
                     return;
                 }
                 
-                if (args.Args.Length < 3)
+                if (args.Args.Length < 4)
                 {
-                    args.Context.AddString("Usage: pvpbd_set_wards <player> <biome>");
+                    args.Context.AddString("Usage: pvpbd_set_wards <platformId> <biome> <newAmount>");
                     return;
                 }
                 
-                ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SetWards", args.Args[1], args.Args[2]);
+                ZRoutedRpc.instance.InvokeRoutedRPC(0L, "RPC_SetWards", args.Args[1], args.Args[2], args.Args[3]);
             });
-            new Terminal.ConsoleCommand("pvpbd_reset_wards", "[player] [biome]", args =>
+            new Terminal.ConsoleCommand("pvpbd_reset_wards", "[platformId] [biome]", args =>
             {
                 if (Player.m_localPlayer == null) return;
                 if (!GameManager.IsAdmin(Player.m_localPlayer.GetPlayerName()))
@@ -34,7 +34,7 @@ namespace PvPBiomeDominions.WardPlaceManagement
                 
                 if (args.Args.Length < 2)
                 {
-                    args.Context.AddString("Usage: pvpbd_reset_wards <platformId> or pvpbd_reset_wards <playerName> <biomeName>");
+                    args.Context.AddString("Usage: pvpbd_reset_wards <platformId> or pvpbd_reset_wards <platformId> <biomeName>");
                     return;
                 }
                 

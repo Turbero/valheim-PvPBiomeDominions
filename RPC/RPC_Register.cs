@@ -20,7 +20,7 @@ namespace PvPBiomeDominions.RPC
             ZRoutedRpc.instance.Register<ZPackage>("RPC_ReceiveDatabase", WardDatabaseSync.RPC_ReceiveDatabase);
             ZRoutedRpc.instance.Register("RPC_SaveWard", new Action<long, string, string>(RPC_Ward.RPC_SaveWard));
             ZRoutedRpc.instance.Register("RPC_RemoveWard", new Action<long, long, string>(RPC_Ward.RPC_RemoveWard));
-            ZRoutedRpc.instance.Register("RPC_SetWards", new Action<long, string, string, int>(RPC_Ward.RPC_SetWards));
+            ZRoutedRpc.instance.Register("RPC_SetWards", new Action<long, string, string, string>(RPC_Ward.RPC_SetWards));
             ZRoutedRpc.instance.Register("RPC_ResetWards", new Action<long, string, string>(RPC_Ward.RPC_ResetWards));
             
             ZRoutedRpc.instance.Register("RPC_RequestPlayerDataDatabase", PlayerDataDatabaseSync.RPC_RequestPlayerDataDatabase);
