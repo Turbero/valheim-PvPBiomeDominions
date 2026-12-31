@@ -165,8 +165,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
             try
             {
                 string yaml = _serializer.Serialize(_data);
-
-                // Guardado normal, sin escritura atómica.
                 File.WriteAllText(FilePath, yaml);
                 
                 if (ZNet.instance != null && ZNet.instance.IsServer())
@@ -216,16 +214,14 @@ namespace PvPBiomeDominions.WardPlaceManagement
                     }
                 }
 
-                if (found)
-                {
-                    SaveInternal();
-                    return true;
-                }
-                else
+                if (!found)
                 {
                     Logger.Log($"No entries found for platformId {platformId} and biome {biomeName}.");
                     return false;
                 }
+
+                SaveInternal();
+                return true;
             }
         }
 
@@ -257,7 +253,6 @@ namespace PvPBiomeDominions.WardPlaceManagement
 
                 SaveInternal();
                 return true;
-                
             }
         }
     }
