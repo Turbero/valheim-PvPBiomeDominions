@@ -47,18 +47,5 @@ namespace PvPBiomeDominions.RPC
                 Logger.Log($"Failed to save PlayerData for player {yamlKey}. It may already exist.");
             }
         }
-
-        public static void RPC_RemovePlayerData(long sender, string yamlKey)
-        {
-            Logger.Log("[RPC_RemovePlayerData] called.");
-            if (PlayerDataDatabase.Remove(yamlKey))
-            {
-                Logger.Log($"PlayerData with yamlKey {yamlKey} removed from database.");
-            }
-            else
-            {
-                Logger.Log($"Failed to remove PlayerData with yamlKey {yamlKey}. It may not exist in the database.");
-            }
-        }
     }
 }

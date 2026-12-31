@@ -27,7 +27,6 @@ namespace PvPBiomeDominions.RPC
             ZRoutedRpc.instance.Register<ZPackage>("RPC_ReceivePlayerDataDatabase", PlayerDataDatabaseSync.RPC_ReceivePlayerDataDatabase);
             ZRoutedRpc.instance.Register("RPC_SavePlayerDataClient", RPC_PlayerData.RPC_SavePlayerDataClient);
             ZRoutedRpc.instance.Register<ZPackage>("RPC_SavePlayerDataServer", RPC_PlayerData.RPC_SavePlayerDataServer);
-            ZRoutedRpc.instance.Register("RPC_RemovePlayerData", new Action<long, string>(RPC_PlayerData.RPC_RemovePlayerData));
             
             if (ZNet.instance == null)
                 return;
