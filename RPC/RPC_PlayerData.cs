@@ -31,8 +31,10 @@ namespace PvPBiomeDominions.RPC
             Logger.Log("[RPC_SavePlayerDataServer] called. sender = " + sender);
 
             string yamlKey = package.ReadString();
+            string playerName = GameManager.GetPlayerNameFromYamlKey(yamlKey);
             PlayerDataEntry playerDataEntry = new PlayerDataEntry
             {
+                playerName = playerName,
                 level = package.ReadInt(),
                 guildName = package.ReadString(),
                 guildIconId = package.ReadInt(),

@@ -4,6 +4,7 @@ namespace PvPBiomeDominions.PositionManagement.PlayersDatabase
 {
     public class PlayerDataEntry
     {
+        public string playerName { get; set; }
         public int level { get; set; }
         [CanBeNull] public string guildName { get; set; }
         public int guildIconId { get; set; }

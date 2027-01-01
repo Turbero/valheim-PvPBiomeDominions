@@ -146,5 +146,10 @@ namespace PvPBiomeDominions.Helpers
 
             return "";
         }
+
+        public static string GetPlayerNameFromYamlKey(string yamlKey)
+        {
+            return yamlKey.Split(' ')[0];
+        }
     }
 }
