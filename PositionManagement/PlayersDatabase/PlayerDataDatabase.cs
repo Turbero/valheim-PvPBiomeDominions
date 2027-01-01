@@ -13,7 +13,7 @@ namespace PvPBiomeDominions.PositionManagement.PlayersDatabase
     {
         private static readonly string FilePath = Path.Combine(Paths.ConfigPath, ModPaths.PlayerInfoFile);
 
-        private static Dictionary<string, PlayerDataEntry> _data = new Dictionary<string, PlayerDataEntry>(StringComparer.OrdinalIgnoreCase);
+        public static Dictionary<string, PlayerDataEntry> _data = new Dictionary<string, PlayerDataEntry>(StringComparer.OrdinalIgnoreCase);
 
         private static readonly object _lock = new object();
 
@@ -26,7 +26,7 @@ namespace PvPBiomeDominions.PositionManagement.PlayersDatabase
 
         public static void Load()
         {
-            Logger.Log("Loading PlayerInfos database.");
+            Logger.Log("Loading PlayerData database.");
             lock (_lock)
             {
                 

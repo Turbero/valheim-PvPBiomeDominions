@@ -11,6 +11,7 @@ namespace PvPBiomeDominions.Helpers
         private static Sprite spriteBlueIconImage;
         private static Sprite spriteGroupIconImage;
         private static Sprite spriteAdminImage;
+        private static Sprite spriteBadConnectionImage;
         
         private static readonly string minimapLargeCheckMarkPath = "large/PublicPanel/PublicPosition/Background/Checkmark";
 
@@ -46,6 +47,14 @@ namespace PvPBiomeDominions.Helpers
                 InitAdminSprite();
                 
             return spriteAdminImage;
+        }
+        
+        public static Sprite getSpriteBadConnectionImage()
+        {
+            if (spriteBadConnectionImage == null)
+                InitBadConnectionSprite();
+
+            return spriteBadConnectionImage;
         }
 
         public static void UpdateMapSelectorIcon()
@@ -117,6 +126,17 @@ namespace PvPBiomeDominions.Helpers
                 Logger.LogInfo("Admin sprite stored.");
             } else
                 Logger.LogWarning("Admin sprite not found.");
+        }
+
+        private static void InitBadConnectionSprite()
+        {
+            var sprite = GameManager.getSprite("badconnection_icon");
+            if (sprite != null)
+            {
+                spriteBadConnectionImage = sprite;
+                Logger.LogInfo("Badconnection sprite stored.");
+            } else
+                Logger.LogWarning("Badconnection sprite not found.");
         }
         
         private static Texture2D loadTexture(string name)

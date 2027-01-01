@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using PvPBiomeDominions.Helpers;
+using PvPBiomeDominions.PositionManagement.PlayersDatabase;
 using PvPBiomeDominions.RPC;
 using TMPro;
 using UnityEngine;
@@ -360,6 +361,17 @@ namespace PvPBiomeDominions.PositionManagement.UI
                 if (!isInCurrentGroup)
                     AddRowToScrollList(info, false, createNewCache);
             }
+            
+            // Add offline players
+            List<string> allOnlineNames = players.Select(elem => elem.m_name).ToList();
+            List<PlayerDataEntry> playerDataList = sortPlayerDataList(PlayerDataDatabase._data.Values
+                .ToList()
+                .FindAll(elem => !string.IsNullOrEmpty(elem.playerName) && !allOnlineNames.Contains(elem.playerName))); //removing already connected player entries
+            foreach (var playerDataEntry in playerDataList)
+            {
+                ZNet.PlayerInfo ph = new ZNet.PlayerInfo() { m_name = playerDataEntry.playerName };
+                AddRowToScrollList(ph, false, false, playerDataEntry);
+            }
 
             // ----- SEND RPC MESSAGE TO EVERYONE TO REQUEST INFO AND FILL THE FIELDS WITH UPDATED VALUES ----- //
             Logger.Log("Sending request to everyone");
@@ -388,6 +400,26 @@ namespace PvPBiomeDominions.PositionManagement.UI
                 else
                     return players.OrderBy(p => getCachedLevel(p.m_name, cachedLevels)).Reverse().ToList();
             }
+        }
+        
+        private List<PlayerDataEntry> sortPlayerDataList(List<PlayerDataEntry> players)
+        {
+            if (orderType == PlayersListOrderType.ByName)
+            {
+                if (orderDirection == PlayersListOrderDirection.ASC)
+                    return players.OrderBy(p => p.playerName).ToList();
+                else
+                    return players.OrderBy(p => p.playerName).Reverse().ToList();
+            }
+            else if (orderType == PlayersListOrderType.ByLevel)
+            {
+                if (orderDirection == PlayersListOrderDirection.ASC)
+                    return players.OrderBy(p => p.level).ToList();
+                else
+                    return players.OrderBy(p => p.level).Reverse().ToList();
+            }
+
+            return null;
         }
 
         private int getCachedLevel(string playerName, Dictionary<string, int> cachedLevels)
@@ -426,7 +458,7 @@ namespace PvPBiomeDominions.PositionManagement.UI
             playerEntriesObjects.Add(entry);
         }
         
-        private void AddRowToScrollList(ZNet.PlayerInfo info, bool isInCurrentGroup, bool newCache)
+        private void AddRowToScrollList(ZNet.PlayerInfo info, bool isInCurrentGroup, bool newCache, PlayerDataEntry playerDataEntry = null)
         {
             // -------- CREATE ROW COMPONENTS ONLY WITH ICON/NAME -------- //
             var entry = new GameObject("Player_Row", typeof(RectTransform));
@@ -627,6 +659,31 @@ namespace PvPBiomeDominions.PositionManagement.UI
                 // KilledBy number
                 if (knownTexts.ContainsKey(GameManager.PREFIX_KILLEDBY + info.m_name))
                     killedByValue.text = knownTexts.GetValueSafe(GameManager.PREFIX_KILLEDBY + info.m_name);
+                
+                // -------- FILL FIELDS WITH OFFLINE PLAYER INFO -------- //
+                if (playerDataEntry != null)
+                {
+                    //Offline player data
+                    //1) Icon 
+                    playerIcon.sprite = ImageManager.getSpriteBadConnectionImage();
+
+                    // 2) Level
+                    levelText.text = "LVL: " + playerDataEntry.level;
+
+                    // 3) Guild icon
+                    if (playerDataEntry.guildIconId != -1)
+                    {
+                        imageGuild.sprite = Guilds.API.GetGuildIconById(playerDataEntry.guildIconId);
+                        guildTooltip.m_text = playerDataEntry.guildName;
+                    }
+
+                    guildGO.SetActive(Guilds.API.IsLoaded() && playerDataEntry.guildIconId != -1 && imageGuild.sprite != null);
+
+                    // 4) Invite button
+                    btnParty.SetActive(false);
+
+                    return;
+                }
                 
                 // -------- FILL FIELDS WITH CACHE -------- //
                 PlayerEntry cachedPlayerEntry = cachedPlayerEntries.Find(pe => pe.name.Equals(info.m_name));
