@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -666,6 +667,15 @@ namespace PvPBiomeDominions.PositionManagement.UI
                     //Offline player data
                     //1) Icon 
                     playerIcon.sprite = ImageManager.getSpriteBadConnectionImage();
+                    //Icon tooltip
+                    UITooltip iconTooltip = iconGO.AddComponent<UITooltip>();
+                    iconTooltip.m_tooltipPrefab = GameObject.Instantiate(
+                        InventoryGui.instance.transform.Find("root/Info/Skills").GetComponent<UITooltip>().m_tooltipPrefab);
+                    if (DateTime.TryParse(playerDataEntry.lastSeen, out DateTime lastSeenDateTime))
+                        iconTooltip.m_text = lastSeenDateTime.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                    else
+                        iconTooltip.m_text = playerDataEntry.lastSeen;
+                    
 
                     // 2) Level
                     levelText.text = "LVL: " + playerDataEntry.level;
