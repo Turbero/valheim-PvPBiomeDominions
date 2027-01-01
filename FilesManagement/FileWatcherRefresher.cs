@@ -1,5 +1,6 @@
 using System;
 using HarmonyLib;
+using PvPBiomeDominions.PositionManagement.PlayersDatabase;
 using PvPBiomeDominions.WardPlaceManagement;
 
 namespace PvPBiomeDominions.FilesManagement
@@ -12,17 +13,30 @@ namespace PvPBiomeDominions.FilesManagement
             if (ZNet.instance == null || !ZNet.instance.IsServer())
                 return;
 
-            if (!WardDatabaseFileWatcher.ConsumeChanges())
-                return;
-
-            try
+            if (WardDatabaseFileWatcher.ConsumeChanges())
             {
-                WardsDatabase.Load();
+                try
+                {
+                    WardsDatabase.Load();
+                }
+                catch (Exception ex)
+                {
+                    Logger.Log($"Error reloading ward database: {ex}");
+                    WardDatabaseFileWatcher.Retry();
+                }
             }
-            catch (Exception ex)
+            
+            if (PlayerDataFileWatcher.ConsumeChanges())
             {
-                Logger.Log($"Error reloading ward database: {ex}");
-                WardDatabaseFileWatcher.Retry();
+                try
+                {
+                    PlayerDataDatabase.Load();
+                }
+                catch (Exception ex)
+                {
+                    Logger.Log($"Error reloading player data database: {ex}");
+                    PlayerDataFileWatcher.Retry();
+                }
             }
         }
     }
@@ -33,6 +47,7 @@ namespace PvPBiomeDominions.FilesManagement
         public static void Postfix()
         {
             WardDatabaseFileWatcher.Dispose();
+            PlayerDataFileWatcher.Dispose();
         }
     }
 }
