@@ -120,6 +120,7 @@
     <Compile Include="PositionManagement\PlayersDatabase\PlayerDataFileWatcher.cs" />
     <Compile Include="PositionManagement\PlayersDatabase\PlayerDataDatabaseSync.cs" />
     <Compile Include="PositionManagement\PlayersDatabase\PlayerDataPatch.cs" />
+    <Compile Include="PositionManagement\PlayersDatabase\PlayerDataUpdateEvents.cs" />
     <Compile Include="PositionManagement\PositionPatch.cs" />
     <Compile Include="PositionManagement\UI\PlayerEntry.cs" />
     <Compile Include="PositionManagement\UI\PlayerListEnums.cs" />

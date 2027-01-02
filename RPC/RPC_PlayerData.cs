@@ -7,10 +7,14 @@ namespace PvPBiomeDominions.RPC
 {
     public static class RPC_PlayerData
     {
-        public static void RPC_SavePlayerDataClient(long sender)
+        public static void RPC_SavePlayerDataClient(long sender, bool notRpc = false)
         {
-            Logger.Log("[RPC_SavePlayerDataClient] called. sender = " + sender);
-            if (sender == 0L) return;
+            if (!notRpc) {
+                Logger.Log("[RPC_SavePlayerDataClient] called. sender = " + sender);
+                if (sender == 0L) return;
+            } else{
+                Logger.Log("[RPC_SavePlayerDataClient] called directly (not via RPC).");
+            }
 
             string yamlKey = PlayerDataDatabase.GetPlayerDataYamlKeyLocalPlayer();
             Logger.Log("yamlKey = " + yamlKey);
